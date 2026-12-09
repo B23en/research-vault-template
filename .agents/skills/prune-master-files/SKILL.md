@@ -1,17 +1,16 @@
 ---
 name: prune-master-files
-description: Prunes resolved, superseded, and abandoned material out of Direction.md and Memory.md, preserving whatever it removes or replaces as an approved proposal in archived/. Use when the user asks to prune, clean up, compact, or shorten the master files, or says Direction.md or Memory.md has grown unwieldy — and offer it proactively when an experiment result answers all or part of a standing Open Question, when an approved proposal supersedes a line in Direction.md, when Working Context holds items pointing at notes that no longer exist, or when the two files have grown long enough that reading them in full is a chore. An item that is still live but has partly changed is updated rather than dropped, and an overlong or unclear one may be reworded without changing what it says.
+description: Prunes resolved, superseded, and abandoned material out of Direction.md, Memory.md, and Glossary.md, preserving whatever it removes or replaces as an approved proposal in archived/. Use when the user asks to prune, clean up, compact, or shorten the master files, or says Direction.md, Memory.md, or Glossary.md has grown unwieldy — and offer it proactively when an experiment result answers all or part of a standing Open Question, when an approved proposal supersedes a line in Direction.md, when Working Context holds items pointing at notes that no longer exist, when Glossary.md contains stale, duplicate, or misleading entries, or when the master files have grown long enough that reading them in full is a chore. An item that is still live but has partly changed is updated rather than dropped, and an overlong or unclear one may be reworded without changing what it says.
 ---
 
 # prune-master-files
 
 ## Purpose
 
-`Direction.md` and `Memory.md` only ever grow. Decisions pile up, questions stay
+`Direction.md`, `Memory.md`, and `Glossary.md` only ever grow. Decisions pile up, questions stay
 open long after something answered them, and `## Working Context` keeps
-leftovers from sessions gone by. That costs more than it looks — these two files
-are read by most of the skills here, in full, every time they run, so dead
-weight in them is paid for on every pass.
+leftovers from sessions gone by. That costs more than it looks — these files are repeatedly read by the vault's skills, so dead weight in them
+is paid for again and again.
 
 This skill removes what is *provably* finished and preserves it as an approved
 proposal in `archived/`. Nothing is lost; it is moved off the hot path. An item
@@ -28,17 +27,29 @@ already assigns it.
 |---|---|---|
 | `Memory.md` `## Working Context` | ordinary upkeep — `AGENTS.md` has stale items removed immediately | apply directly, but still record it |
 | `Memory.md` `## Open Questions` | a *change* — `AGENTS.md` says do not auto-prune | proposal |
-| `Direction.md` — `## Confirmed decisions`, `## Scope`, `## Constraints` | a *change* — the baseline is never edited without an approved proposal | proposal |
+| `Direction.md` — **all sections**, including `## Topic`, `## Goal`, `## Confirmed decisions`, `## Scope`, `## Constraints` | a *change* — the baseline is never edited without an approved proposal | proposal |
+| `Glossary.md` — **all sections and entries**, including definitions, source links, categories and organizational text | a *change* — existing codes and their meanings must remain traceable | proposal |
+
+All of `Direction.md` and `Glossary.md` is eligible for removal, update,
+rewording, or necessary structural cleanup under an approved proposal. For
+`## Topic` and `## Goal`, reflect an already established decision or clarify
+existing meaning; if the work requires deciding a new research direction rather
+than recording an established one, offer `review-direction` instead.
+
+For `Glossary.md`, correct stale definitions or source links, consolidate
+redundant entries, and reorganize categories when useful. Preserve the meaning
+and traceability of codes used in live or historical notes, experiments,
+filenames, and results. An archived defining note alone is not evidence that a
+code is obsolete. Remove an entry only with evidence that no dependent material
+requires it, or when an equivalent retained entry preserves its meaning and
+lookup path. Do not silently redefine or reuse a code. If safe cleanup would
+require changes outside these master files, leave it unresolved and identify
+the dependencies for a separate proposal.
 
 ## Out of scope
 
-- **`Direction.md` `## Topic` and `## Goal`.** Changing what the research *is*
-  is a direction revision, not upkeep. Say so and point at `review-direction`.
 - **`Memory.md` `## Conventions`.** Standing rules; `AGENTS.md` says never
   auto-prune them. Change an item only when the user names it explicitly.
-- **`Glossary.md`.** Its whole purpose is that a code stays readable months
-  later, so entries are meant to outlive the notes that defined them. Pruning it
-  defeats the point.
 - **Notes in the pipeline folders.** A superseded note moves to `archived/`
   whole — ordinary vault work, not this skill.
 
@@ -69,7 +80,7 @@ meaning moves the baseline, leave an item alone when in doubt.
 
 ### Phase 1 — survey and propose
 
-1. **Read the targets in full** — `Direction.md` and `Memory.md`.
+1. **Read the targets in full** — `Direction.md`, `Memory.md`, and `Glossary.md`.
 2. **Gather evidence.** Read `notes/`, `experiments/` (their `## Results` and
    `## Problems` especially), `references/`, the recent `journal/` reports, and
    `proposals/` plus `archived/` — those last two are where supersession is
@@ -82,10 +93,15 @@ meaning moves the baseline, leave an item alone when in doubt.
    - `reword` — still live, but clearly overlong or unclear; the line as it will
      read, meaning unchanged.
    - `unresolved` — looks finished, but cannot be evidenced.
-4. **Check the blast radius.** Before proposing any change to a `Direction.md`
-   line, check whether a `Glossary.md` entry names it as its definition, and
-   whether live notes lean on it. If the change would break them, drop it from
-   the slate and say why.
+4. **Check the blast radius.** Before proposing any change to `Direction.md`
+   or `Glossary.md`, check cross-references and dependencies across all three
+   master files, live and archived notes, and relevant experiment metadata,
+   filenames and tracked workspace code or registry entries. Check old and new
+   code meanings, aliases, heading links, and collisions. If a change would
+   break a dependency, drop it from the slate and say why. Treat consolidation
+   as an update with evidence; meaning-preserving reorganization is a rewording
+   and must preserve links. Never edit dependent notes or workspace files in
+   this skill.
 5. **Write one proposal** covering the whole run (template below), present it in
    chat, and **stop**. Nothing is edited in this phase.
 
@@ -120,7 +136,7 @@ related: ["[[evidence-note]]"]
 <!-- What leaves or changes in which files, in one or two sentences. -->
 
 ## Target
-`Direction.md`, `Memory.md`
+`Direction.md`, `Memory.md`, `Glossary.md` (list only those affected)
 
 ## Concrete edit
 
@@ -157,6 +173,22 @@ related: ["[[evidence-note]]"]
 
 - **Why** — what made it overlong or unclear.
 
+### Direction.md — ## Topic or ## Goal (updated or reworded)
+> **Before** — <original passage, verbatim>
+>
+> **After** — <revised passage>
+
+- **Verdict / Why** — established decision with evidence, or meaning-preserving rewording.
+- **Dependency check** — <affected links and notes, and why they remain valid>.
+
+### Glossary.md — <section / code>
+> **Before** — <original entry or passage, verbatim>
+>
+> **After** — <retained or revised text; omit for removal>
+
+- **Verdict / Why** — <evidence for removal or update, or meaning-preserving rewording>.
+- **Dependency check** — <where the code is used and how its meaning and links remain traceable>.
+
 ## Unresolved — needs your call
 <!-- Items that look finished but could not be evidenced. Quote each, and say
      what would settle it. These stay in the files untouched. -->
@@ -166,5 +198,5 @@ Pending review.
 ```
 
 If nothing is provably finished, say so plainly instead of manufacturing a
-slate. "Both files are carrying their weight; here are two items I could not
+slate. "The master files are carrying their weight; here are two items I could not
 settle either way" is a useful outcome.
