@@ -259,6 +259,6 @@ replace it with a copy. This list is only so you know what exists:
 - `promote-notes` — batched `inbox/` → `notes/` promotion; slate approved first.
 - `verify-consistency` — audit notes against `Direction.md`; reports, never fixes.
 - `specify-methodology` — turn a `notes/` note into an evidence-backed experiment.
-- `prune-master-files` — keep `Direction.md` / `Memory.md` lean and current.
+- `prune-master-files` — keep all of `Direction.md` and `Glossary.md`, and eligible sections of `Memory.md`, lean and current; preserve code traceability and require approval for changes to the baseline or existing glossary entries.
 - `review-direction` — meta-review of contributions and direction. Audit-gated.
 - `grill-me` — stress-test a plan by interview. General-purpose, outside the pipeline.
